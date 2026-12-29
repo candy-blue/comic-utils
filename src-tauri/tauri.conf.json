@@ -11,19 +11,7 @@
     "frontendDist": "../dist-web"
   },
   "app": {
-    "windows": [
-      {
-        "label": "main",
-        "title": "Comic Utils - 漫画工具箱",
-        "width": 1200,
-        "height": 760,
-        "minWidth": 960,
-        "minHeight": 640,
-        "transparent": true,
-        "center": true,
-        "dragDropEnabled": true
-      }
-    ],
+    "windows": [],
     "security": {
       "csp": null
     }

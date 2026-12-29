@@ -34,6 +34,23 @@ export default function App() {
   }, [initSettings, initTasks]);
 
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onResize = () => {
+      document.documentElement.classList.add("is-resizing");
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        document.documentElement.classList.remove("is-resizing");
+      }, 120);
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => {
+      window.removeEventListener("resize", onResize);
+      if (timer) clearTimeout(timer);
+      document.documentElement.classList.remove("is-resizing");
+    };
+  }, []);
+
+  useEffect(() => {
     if (!loaded || !settings.autoCheckUpdate || !isTauri()) return;
     const timer = setTimeout(() => {
       api

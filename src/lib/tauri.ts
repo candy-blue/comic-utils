@@ -4,6 +4,7 @@ import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 export type ArchiveFormat = "cbz" | "zip" | "pdf" | "epub" | "7z";
 export type ConflictPolicy = "rename" | "skip" | "overwrite";
 export type ExtractMode = "preserve" | "flat" | "sequential";
+export type WindowMaterial = "solid" | "mica";
 export type TaskOperation = "pack" | "convert" | "extract";
 export type TaskStatus =
   | "pending"
@@ -41,6 +42,7 @@ export interface PathMeta {
 export interface AppSettings {
   language: "zh" | "en";
   theme: "system" | "light" | "dark";
+  windowMaterial: WindowMaterial;
   packFormat: ArchiveFormat;
   packRecursive: boolean;
   convertFormat: ArchiveFormat;
@@ -66,6 +68,7 @@ export function isTauri(): boolean {
 
 export const api = {
   getWindowEffect: () => invoke<string>("get_window_effect"),
+  restartApp: () => invoke<void>("restart_app"),
   filterPaths: (paths: string[], mode: "folder" | "file") =>
     invoke<string[]>("filter_paths", { paths, mode }),
   inspectPaths: (paths: string[], mode: "folder" | "file", recursive: boolean) =>

@@ -310,10 +310,35 @@ pub fn get_settings(state: State<'_, AppState>) -> AppSettings {
 }
 
 #[tauri::command]
-pub fn update_settings(state: State<'_, AppState>, settings: AppSettings) -> AppResult<AppSettings> {
+pub fn update_settings(
+    app: tauri::AppHandle,
+    state: State<'_, AppState>,
+    effect: State<'_, WindowEffect>,
+    settings: AppSettings,
+) -> AppResult<AppSettings> {
     let saved = state.config.update(settings)?;
     state.tasks.set_max_concurrent(saved.concurrent_tasks);
+
+    #[cfg(target_os = "windows")]
+    if effect.0 == "mica" {
+        use tauri::Manager;
+        if let Some(window) = app.get_webview_window("main") {
+            let dark_opt = match saved.theme.as_str() {
+                "dark" => Some(true),
+                "light" => Some(false),
+                _ => None,
+            };
+            let _ = window_vibrancy::apply_mica(&window, dark_opt);
+        }
+    }
+
+    let _ = (&app, &effect);
     Ok(saved)
+}
+
+#[tauri::command]
+pub fn restart_app(app: tauri::AppHandle) {
+    app.restart();
 }
 
 #[tauri::command]

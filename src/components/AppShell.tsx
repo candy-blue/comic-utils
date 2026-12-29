@@ -188,7 +188,7 @@ export function AppShell({
         className="min-w-0 flex-1 overflow-hidden rounded-tl-lg border-l border-t border-[var(--layer-stroke)]"
         style={{ backgroundColor: "var(--layer-bg)" }}
       >
-        <main className="fluent-scroll h-full">
+        <main className="fluent-scroll h-full [contain:layout_paint]">
           <div className="mx-auto flex min-h-full w-full max-w-[1000px] flex-col px-9 pt-8 pb-8">
             {children}
           </div>

@@ -38,7 +38,7 @@
   --flyout-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
   --divider: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.08));
   --focus-stroke: light-dark(rgba(0, 0, 0, 0.894), #ffffff);
-  --action-bar-bg: light-dark(rgba(243, 243, 243, 0.8), rgba(32, 32, 32, 0.8));
+  --action-bar-bg: light-dark(#f3f3f3, #202020);
   --scrollbar-thumb: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3));
   --scrollbar-track: transparent;
 }
@@ -77,6 +77,13 @@ html.has-backdrop,
 html.has-backdrop body,
 html.has-backdrop #root {
   background: transparent;
+  --action-bar-bg: light-dark(rgba(243, 243, 243, 0.92), rgba(32, 32, 32, 0.92));
+}
+
+html.is-resizing *,
+html.is-resizing *::before,
+html.is-resizing *::after {
+  transition: none !important;
 }
 
 .selectable {

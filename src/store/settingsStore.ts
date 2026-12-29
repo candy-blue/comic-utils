@@ -6,6 +6,7 @@ import { t, type Lang } from "@/lib/i18n";
 const DEFAULT_SETTINGS: AppSettings = {
   language: "zh",
   theme: "system",
+  windowMaterial: "solid",
   packFormat: "cbz",
   packRecursive: true,
   convertFormat: "cbz",

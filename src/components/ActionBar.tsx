@@ -21,7 +21,7 @@ export function ActionBar({
 }: ActionBarProps) {
   return (
     <div
-      className="sticky bottom-0 -mx-9 -mb-8 mt-auto flex items-center justify-between gap-4 border-t border-[var(--divider)] px-9 py-3 backdrop-blur-xl"
+      className="sticky bottom-0 -mx-9 -mb-8 mt-auto flex items-center justify-between gap-4 border-t border-[var(--divider)] px-9 py-3"
       style={{ backgroundColor: "var(--action-bar-bg)" }}
     >
       <span className="text-sm tabular-nums text-[var(--text-secondary)]">
