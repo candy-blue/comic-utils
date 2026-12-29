@@ -56,14 +56,6 @@ pub enum ExtractMode {
     Sequential,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
-#[serde(rename_all = "lowercase")]
-pub enum WindowMaterial {
-    #[default]
-    Solid,
-    Mica,
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum TaskOperation {
@@ -128,7 +120,6 @@ pub struct PathMeta {
 pub struct AppSettings {
     pub language: String,
     pub theme: String,
-    pub window_material: WindowMaterial,
     pub pack_format: String,
     pub pack_recursive: bool,
     pub convert_format: String,
@@ -144,7 +135,6 @@ impl Default for AppSettings {
         Self {
             language: "zh".to_string(),
             theme: "system".to_string(),
-            window_material: WindowMaterial::Solid,
             pack_format: "cbz".to_string(),
             pack_recursive: true,
             convert_format: "cbz".to_string(),

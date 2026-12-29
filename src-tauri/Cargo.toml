@@ -1,6 +1,6 @@
 [package]
 name = "comic-utils"
-version = "2.0.1"
+version = "2.0.2"
 description = "Modern high-performance comic & ebook toolbox powered by Tauri v2 and Rust"
 authors = ["Comic Utils Team"]
 license = "MIT"
@@ -33,7 +33,3 @@ walkdir = "2"
 tempfile = "3"
 dirs = "6"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
-
-[target.'cfg(target_os = "windows")'.dependencies]
-window-vibrancy = "0.6"
-windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_UI_Controls"] }

@@ -138,7 +138,7 @@ export function AppShell({
 
   return (
     <div className="flex h-full w-full overflow-hidden">
-      {/* Win11 NavigationView pane (transparent so Mica shows through) */}
+      {/* Win11 NavigationView pane */}
       <aside
         className={cn(
           "flex shrink-0 flex-col overflow-hidden bg-transparent py-2 transition-[width] duration-200 ease-out",

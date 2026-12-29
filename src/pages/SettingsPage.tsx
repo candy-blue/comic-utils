@@ -1,4 +1,4 @@
-import { Bell, Cpu, FileWarning, Languages, Layers, Palette } from "lucide-react";
+import { Bell, Cpu, FileWarning, Languages, Palette } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/PageHeader";
 import { Switch } from "@/components/ui/switch";
@@ -10,7 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SettingCard, SettingGroup } from "@/components/ui/setting-card";
-import { api, isTauri, type ConflictPolicy, type WindowMaterial } from "@/lib/tauri";
+import { type ConflictPolicy } from "@/lib/tauri";
 import { useSettingsStore } from "@/store/settingsStore";
 import { t, type Lang } from "@/lib/i18n";
 
@@ -24,25 +24,6 @@ export function SettingsPage({ lang }: SettingsPageProps) {
   const systemLabel = systemIsDark
     ? t(lang, "settingsThemeSystemNowDark")
     : t(lang, "settingsThemeSystemNowLight");
-
-  const handleMaterialChange = async (value: string) => {
-    const next = value as WindowMaterial;
-    if (next === settings.windowMaterial) return;
-    await update({ windowMaterial: next });
-
-    if (isTauri()) {
-      toast.info(t(lang, "toastMaterialSaved"), {
-        action: {
-          label: t(lang, "btnRestartNow"),
-          onClick: () => {
-            api.restartApp().catch(() => {});
-          },
-        },
-      });
-    } else {
-      toast.info(t(lang, "toastMaterialSaved"));
-    }
-  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -90,23 +71,6 @@ export function SettingsPage({ lang }: SettingsPageProps) {
               <SelectItem value="system">{systemLabel}</SelectItem>
               <SelectItem value="light">{t(lang, "settingsThemeLight")}</SelectItem>
               <SelectItem value="dark">{t(lang, "settingsThemeDark")}</SelectItem>
-            </SelectContent>
-          </Select>
-        </SettingCard>
-
-        <SettingCard
-          icon={<Layers className="h-5 w-5" />}
-          title={t(lang, "settingsMaterialTitle")}
-          description={t(lang, "settingsMaterialDesc")}
-          tooltip={t(lang, "settingsMaterialTooltip")}
-        >
-          <Select value={settings.windowMaterial} onValueChange={handleMaterialChange}>
-            <SelectTrigger className="min-w-[200px]">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="solid">{t(lang, "settingsMaterialSolid")}</SelectItem>
-              <SelectItem value="mica">{t(lang, "settingsMaterialMica")}</SelectItem>
             </SelectContent>
           </Select>
         </SettingCard>

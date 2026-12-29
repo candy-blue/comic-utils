@@ -10,7 +10,7 @@
 [![Rust](https://img.shields.io/badge/Rust-2021-DEA584?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 [![GUI](https://img.shields.io/badge/GUI-Tauri%20v2%20%7C%20Fluent%20Design-24C8DB?style=flat-square&logo=tauri)](https://tauri.app/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v2.0.1-blue?style=flat-square)](https://github.com/candy-blue/comic-utils/releases)
+[![Release](https://img.shields.io/badge/Release-v2.0.2-blue?style=flat-square)](https://github.com/candy-blue/comic-utils/releases)
 
 **[English](README.md)** | **简体中文**
 
@@ -20,14 +20,14 @@
 
 ## 📖 项目简介
 
-**Comic Utils (漫画工具箱)** 是一款专为漫画爱好者、数字藏书整理者及电子书读者打造的高性能桌面工具。v2.0 基于 **Tauri v2 + Rust** 彻底重构，采用 **Windows 11 Fluent Design** 设计语言，体积更小、启动更快，并深度融合系统 Mica/亚克力磨砂效果与深浅色主题。
+**Comic Utils (漫画工具箱)** 是一款专为漫画爱好者、数字藏书整理者及电子书读者打造的高性能桌面工具。v2.0 基于 **Tauri v2 + Rust** 彻底重构，采用 **Windows 11 Fluent Design** 设计语言，体积更小、启动更快，提供流畅的纯色界面与深浅色主题，缩放拖动顺滑无卡顿。
 
 ---
 
 ## ✨ 核心特性
 
 - 🎨 **原生 Windows 11 Fluent 视觉体验**
-  - 原生支持 Mica / Acrylic 磨砂质感与 **浅色 / 深色 / 跟随系统** 无缝实时换肤。
+  - 采用流畅的纯色 Fluent 界面与 **浅色 / 深色 / 跟随系统** 无缝实时换肤，窗口拖动与缩放更顺滑。
   - **可收起 / 展开侧边导航栏**：参考 Win11 `NavigationView` 交互，展开 `248px` / 收起 `52px` 图标模式并自动记忆状态。
   - **极简圆角细滚动条**：自适应深浅主题，视觉清爽轻量。
 - 📦 **智能文件夹打包 (Pack Folders)**

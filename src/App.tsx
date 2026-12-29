@@ -22,15 +22,6 @@ export default function App() {
   useEffect(() => {
     initSettings();
     initTasks();
-
-    if (isTauri()) {
-      api
-        .getWindowEffect()
-        .then((effect) => {
-          document.documentElement.classList.toggle("has-backdrop", effect !== "none");
-        })
-        .catch(() => {});
-    }
   }, [initSettings, initTasks]);
 
   useEffect(() => {

@@ -27,7 +27,7 @@ interface AboutPageProps {
 export function AboutPage({ lang }: AboutPageProps) {
   const { settings, update } = useSettingsStore();
   const [checking, setChecking] = useState(false);
-  const [version, setVersion] = useState("2.0.1");
+  const [version, setVersion] = useState("2.0.2");
 
   useEffect(() => {
     if (!isTauri()) return;

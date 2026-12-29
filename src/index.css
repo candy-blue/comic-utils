@@ -73,13 +73,6 @@ body,
   user-select: none;
 }
 
-html.has-backdrop,
-html.has-backdrop body,
-html.has-backdrop #root {
-  background: transparent;
-  --action-bar-bg: light-dark(rgba(243, 243, 243, 0.92), rgba(32, 32, 32, 0.92));
-}
-
 html.is-resizing *,
 html.is-resizing *::before,
 html.is-resizing *::after {

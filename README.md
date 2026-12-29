@@ -10,7 +10,7 @@
 [![Rust](https://img.shields.io/badge/Rust-2021-DEA584?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 [![GUI](https://img.shields.io/badge/GUI-Tauri%20v2%20%7C%20Fluent%20Design-24C8DB?style=flat-square&logo=tauri)](https://tauri.app/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v2.0.1-blue?style=flat-square)](https://github.com/candy-blue/comic-utils/releases)
+[![Release](https://img.shields.io/badge/Release-v2.0.2-blue?style=flat-square)](https://github.com/candy-blue/comic-utils/releases)
 
 **English** | **[简体中文](README.zh-CN.md)**
 
@@ -20,14 +20,14 @@
 
 ## 📖 Overview
 
-**Comic Utils** is a modern, high-performance desktop application designed for comic book enthusiasts, digital manga collectors, and ebook readers. Completely rebuilt in v2.0 with **Tauri v2 + Rust** and **Windows 11 Fluent Design**, it delivers a much smaller footprint, instant startup, native Mica/Acrylic translucency, and smooth light/dark theming.
+**Comic Utils** is a modern, high-performance desktop application designed for comic book enthusiasts, digital manga collectors, and ebook readers. Completely rebuilt in v2.0 with **Tauri v2 + Rust** and **Windows 11 Fluent Design**, it delivers a much smaller footprint, instant startup, a clean solid Fluent interface with smooth window resizing, and light/dark theming.
 
 ---
 
 ## ✨ Features
 
 - 🎨 **Native Windows 11 Fluent Aesthetics**
-  - Supports native Mica / Acrylic materials and live **Light / Dark / Follow System** switching without restarting.
+  - Clean solid Fluent surface with smooth window resizing and live **Light / Dark / Follow System** switching without restarting.
   - **Collapsible Navigation Sidebar**: Win11 `NavigationView`-style sidebar (`248px` expanded / `52px` compact icon rail) with persisted state.
   - **Sleek Thin Scrollbars**: Adapts cleanly to both light and dark themes.
 - 📦 **Smart Folder Packaging**

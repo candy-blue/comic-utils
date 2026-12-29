@@ -1,5 +1,4 @@
 import * as React from "react";
-import { HelpCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ProgressProps {
@@ -56,7 +55,6 @@ interface SettingCardProps {
   title: string;
   description?: string;
   selectableDescription?: boolean;
-  tooltip?: string;
   children?: React.ReactNode;
 }
 
@@ -65,11 +63,8 @@ export function SettingCard({
   title,
   description,
   selectableDescription = false,
-  tooltip,
   children,
 }: SettingCardProps) {
-  const tooltipId = React.useId();
-
   return (
     <div className="card flex min-h-[68px] items-center justify-between gap-4 px-4 py-3">
       <div className="flex min-w-0 items-center gap-4">
@@ -77,29 +72,7 @@ export function SettingCard({
           {icon}
         </div>
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5">
-            <span className="truncate text-sm text-[var(--text-primary)]">{title}</span>
-            {tooltip && (
-              <div className="group/tip relative inline-flex shrink-0 items-center">
-                <button
-                  type="button"
-                  aria-describedby={tooltipId}
-                  aria-label={tooltip}
-                  className="inline-flex h-4 w-4 cursor-help items-center justify-center rounded-full text-[var(--text-tertiary)] transition-colors hover:text-[var(--text-primary)] focus-visible:text-[var(--text-primary)]"
-                >
-                  <HelpCircle className="h-[15px] w-[15px]" />
-                </button>
-                <div
-                  id={tooltipId}
-                  role="tooltip"
-                  className="pointer-events-none absolute bottom-full left-0 z-50 mb-2 w-72 whitespace-pre-line rounded-[6px] border border-[var(--flyout-stroke)] bg-[var(--flyout-bg)] px-3 py-2 text-xs leading-relaxed text-[var(--text-primary)] opacity-0 transition-opacity duration-150 group-hover/tip:pointer-events-auto group-hover/tip:opacity-100 group-focus-within/tip:opacity-100"
-                  style={{ boxShadow: "var(--flyout-shadow)" }}
-                >
-                  {tooltip}
-                </div>
-              </div>
-            )}
-          </div>
+          <div className="truncate text-sm text-[var(--text-primary)]">{title}</div>
           {description && (
             <div
               className={cn(
