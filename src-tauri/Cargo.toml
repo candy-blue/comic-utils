@@ -1,6 +1,6 @@
 [package]
 name = "comic-utils"
-version = "2.0.0"
+version = "2.0.1"
 description = "Modern high-performance comic & ebook toolbox powered by Tauri v2 and Rust"
 authors = ["Comic Utils Team"]
 license = "MIT"
