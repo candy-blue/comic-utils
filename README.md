@@ -2,15 +2,15 @@
 
 <div align="center">
 
-<img src="src/assets/icon.png" width="128" height="128" alt="Comic Utils Logo" />
+<img src="assets/icon.png" width="128" height="128" alt="Comic Utils Logo" />
 
 ### Modern, High-Performance Comic & Ebook Format Converter, Archiver & Extraction Tool
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2011%20%7C%2010-0078D4?style=flat-square&logo=windows)](https://github.com/candy-blue/comic-utils/releases)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python)](https://www.python.org/)
-[![GUI](https://img.shields.io/badge/GUI-PySide6%20Fluent%20Design-00BCF2?style=flat-square)](https://github.com/zhiyiYo/PySide6-Fluent-Widgets)
+[![Rust](https://img.shields.io/badge/Rust-2021-DEA584?style=flat-square&logo=rust)](https://www.rust-lang.org/)
+[![GUI](https://img.shields.io/badge/GUI-Tauri%20v2%20%7C%20Fluent%20Design-24C8DB?style=flat-square&logo=tauri)](https://tauri.app/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v1.5.0-blue?style=flat-square)](https://github.com/candy-blue/comic-utils/releases)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-blue?style=flat-square)](https://github.com/candy-blue/comic-utils/releases)
 
 **English** | **[简体中文](README.zh-CN.md)**
 
@@ -20,34 +20,35 @@
 
 ## 📖 Overview
 
-**Comic Utils** is a modern, high-performance desktop application designed for comic book enthusiasts, digital manga collectors, and ebook readers. Built from the ground up with the **Windows 11 Fluent Design** language, it seamlessly integrates with native Windows Mica/Acrylic material and accent palettes, delivering an intuitive, responsive, and elegant workflow.
+**Comic Utils** is a modern, high-performance desktop application designed for comic book enthusiasts, digital manga collectors, and ebook readers. Completely rebuilt in v2.0 with **Tauri v2 + Rust** and **Windows 11 Fluent Design**, it delivers a much smaller footprint, instant startup, native Mica/Acrylic translucency, and smooth light/dark theming.
 
 ---
 
 ## ✨ Features
 
 - 🎨 **Native Windows 11 Fluent Aesthetics**
-  - Inherits native Windows system accent colors and dark/light modes.
-  - Real-time seamless live theme switching (**Light / Dark / Follow System**) without restarting.
-  - Clean collapsible navigation sidebar with standardized setting cards.
-  - **Sleek Rounded Scrollbars**: Windows 11-style ultra-thin transparent scrollbars with smooth hover expand animations.
+  - Supports native Mica / Acrylic materials and live **Light / Dark / Follow System** switching without restarting.
+  - **Collapsible Navigation Sidebar**: Win11 `NavigationView`-style sidebar (`248px` expanded / `52px` compact icon rail) with persisted state.
+  - **Sleek Thin Scrollbars**: Adapts cleanly to both light and dark themes.
 - 📦 **Smart Folder Packaging**
-  - Bundle image folders (chapters, volumes) into standard comic archives or ebooks with a single click.
-  - **Recursive Subfolder Scanning**: Automatically scans parent comic folders containing multiple chapter/volume directories and generates separate archives for each.
+  - Bundle image folders into `.cbz`, `.zip`, `.pdf`, `.epub`, or `.7z` with natural sorting and `Stored` mode for pre-compressed images.
+  - **Recursive Subfolder Scanning**: Automatically scans parent comic folders and packages each image-containing subfolder separately.
+  - **Live Queue Preview**: Asynchronously displays estimated archive counts, total image counts, and total size before starting.
 - 🔄 **Batch Format Converter**
-  - Convert existing comic archives and ebooks across multiple popular formats.
-  - Multi-threaded asynchronous processing ensures fast, non-blocking batch operations.
-- 📂 **Lossless Resource Extraction**
-  - Unpack `.cbz`, `.zip`, `.epub`, `.pdf`, `.rar`, `.7z`, or `.mobi` archives back into clean image directories.
-- 📋 **Interactive Task Management Center**
-  - Visual real-time progress indicators and live statuses (`Pending`, `Processing`, `Paused`, `Completed`, `Failed`).
-  - **Category Tabs**: Instant filtering by `All Tasks`, `Folder Packaging`, `Format Converter`, or `Extract Resources`.
-  - **Granular Controls**: Individual task pause/resume and deletion, plus batch pause/resume, clear completed, and clear all.
+  - Convert `.cbz`, `.zip`, `.rar`, `.cbr`, `.pdf`, `.epub`, `.mobi`, and `.7z` archives into `.cbz`, `.zip`, `.pdf`, `.epub`, or `.7z`.
+  - Handles nested multi-chapter archives cleanly in natural order with configurable concurrency.
+- 📂 **Lossless Image Extraction**
+  - Extract original images from `.cbz`, `.zip`, `.rar`, `.cbr`, `.pdf`, `.epub`, `.mobi`, or `.7z` archives.
+  - **3 Extraction Modes**: **Preserve folder structure (default)**, Flatten into one folder, or Rename sequentially (`0001...`), with Zip-Slip path sanitization.
+- 📋 **Interactive Task Center**
+  - Powered by Rust `tokio` + `spawn_blocking` with configurable concurrency (1–8), true mid-task **pause / resume / cancel**, and throttled progress updates.
+  - **Retry Support**: Retry individual failed/cancelled tasks or click **Retry Failed** to re-queue all failures.
+  - **Output Conflict Policy**: Choose between **Auto-rename (`_1`)**, **Skip existing**, or **Overwrite existing**.
+  - **Desktop Notifications & Explorer Integration**: Optional system notification when all queued tasks finish, plus one-click reveal in File Explorer.
 - 🌐 **Instant Multi-Language Switching (i18n)**
-  - Seamlessly switch between **English** and **简体中文** in real time across the entire UI.
-- 🚀 **Built-in Smart Updater**
-  - Automatic GitHub version check with rate-limit fallback.
-  - In-app one-click update downloader featuring live progress percentage, downloaded size, and cancel support.
+  - Switch live between **English** and **简体中文**, syncing both UI text and the native window title.
+- 🚀 **Update Checker**
+  - Checks GitHub Releases (with rate-limit fallback) and opens the release page in one click when a newer version is available.
 
 ---
 
@@ -78,11 +79,12 @@
 | Feature | Supported Input | Supported Output |
 | :--- | :--- | :--- |
 | **Folder Packaging** | Image directories (`.jpg`, `.png`, `.webp`, `.gif`, `.bmp`) | `.cbz`, `.zip`, `.pdf`, `.epub`, `.7z` |
-| **Format Converter** | `.cbz`, `.zip`, `.rar`, `.pdf`, `.epub`, `.mobi`, `.7z` | `.cbz`, `.zip`, `.pdf`, `.epub`, `.7z` |
-| **Extract Images** | `.cbz`, `.zip`, `.rar`, `.pdf`, `.epub`, `.mobi`, `.7z` | Folder of extracted images |
+| **Format Converter** | `.cbz`, `.zip`, `.rar`, `.cbr`, `.pdf`, `.epub`, `.mobi`, `.7z` | `.cbz`, `.zip`, `.pdf`, `.epub`, `.7z` |
+| **Extract Images** | `.cbz`, `.zip`, `.rar`, `.cbr`, `.pdf`, `.epub`, `.mobi`, `.7z` | Folder of extracted images (preserves subfolders by default) |
 
 > **Notes**:
-> - **RAR Format**: Extraction and conversion from RAR are supported. Creating new RAR archives is restricted by proprietary format licensing.
+> - **RAR / CBR Format**: Extraction and conversion from RAR/CBR require **WinRAR (`UnRAR.exe`)** or **7-Zip (`7z.exe`)** installed on the system. Creating new RAR archives is restricted by proprietary format licensing.
+> - **PDF Extraction**: For vector or JBIG2/JPX PDFs, place `pdfium.dll` next to the executable; otherwise the built-in pure-Rust extractor is used automatically.
 > - **MOBI Format**: Deprecated format; converting `.mobi` files to modern **`.epub`** or **`.cbz`** is recommended.
 
 ---
@@ -90,33 +92,32 @@
 ## 🚀 Getting Started
 
 ### 1. Direct Download (End Users)
-1. Download the latest `ComicUtils.exe` from [GitHub Releases](https://github.com/candy-blue/comic-utils/releases).
-2. Double-click `ComicUtils.exe` to run. Portable, standalone, no installation required.
+1. Download the Windows installer (`Comic Utils_*_x64-setup.exe`) or standalone `ComicUtils.exe` from [GitHub Releases](https://github.com/candy-blue/comic-utils/releases).
+2. Run the installer or launch `ComicUtils.exe` directly.
 
 ### 2. Run from Source (Developers)
-Requires **Python 3.10+**:
+Prerequisites: **Node.js 22+**, **pnpm**, **Rust (stable)**, and **WebView2 Runtime** (preinstalled on Windows 11):
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/candy-blue/comic-utils.git
 cd comic-utils
 
-# 2. Install dependencies
-pip install -r requirements.txt
+# 2. Install frontend dependencies
+pnpm install
 
-# 3. Launch application
-python main.py
+# 3. Launch development app
+pnpm tauri dev
 ```
 
-### 3. Build Standalone Executable
-The repository includes an automated Windows build script `build.bat` with native Win32 PE icon resource compilation:
+### 3. Build Windows Installer
+Run the Tauri production build command:
 
 ```bash
-# Run build script
-build.bat
+pnpm tauri build
 ```
 
-The output executable will be placed in **`dist\ComicUtils.exe`**.
+The NSIS installer will be placed in **`src-tauri/target/release/bundle/nsis/`**, and the standalone executable at **`src-tauri/target/release/ComicUtils.exe`**.
 
 ---
 

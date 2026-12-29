@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light dark;
+
+  --app-solid-bg: light-dark(#f3f3f3, #202020);
+  --layer-bg: light-dark(rgba(255, 255, 255, 0.5), rgba(58, 58, 58, 0.3));
+  --layer-stroke: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06));
+  --card-bg: light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.05));
+  --card-bg-hover: light-dark(rgba(249, 249, 249, 0.85), rgba(255, 255, 255, 0.08));
+  --card-stroke: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.07));
+  --control-bg: light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.06));
+  --control-bg-hover: light-dark(rgba(249, 249, 249, 0.5), rgba(255, 255, 255, 0.084));
+  --control-bg-pressed: light-dark(rgba(249, 249, 249, 0.3), rgba(255, 255, 255, 0.033));
+  --control-stroke: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.07));
+  --control-stroke-bottom: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.05));
+  --subtle-hover: light-dark(rgba(0, 0, 0, 0.037), rgba(255, 255, 255, 0.06));
+  --subtle-pressed: light-dark(rgba(0, 0, 0, 0.024), rgba(255, 255, 255, 0.04));
+  --subtle-selected: light-dark(rgba(0, 0, 0, 0.055), rgba(255, 255, 255, 0.083));
+  --text-primary: light-dark(rgba(0, 0, 0, 0.894), #ffffff);
+  --text-secondary: light-dark(rgba(0, 0, 0, 0.62), rgba(255, 255, 255, 0.786));
+  --text-tertiary: light-dark(rgba(0, 0, 0, 0.447), rgba(255, 255, 255, 0.545));
+  --accent: light-dark(#005fb8, #60cdff);
+  --accent-hover: light-dark(rgba(0, 95, 184, 0.9), rgba(96, 205, 255, 0.9));
+  --accent-pressed: light-dark(rgba(0, 95, 184, 0.8), rgba(96, 205, 255, 0.8));
+  --accent-fg: light-dark(#ffffff, #000000);
+  --accent-soft: light-dark(rgba(0, 95, 184, 0.09), rgba(96, 205, 255, 0.12));
+  --success: light-dark(#0f7b0f, #6ccb5f);
+  --success-soft: light-dark(rgba(15, 123, 15, 0.1), rgba(108, 203, 95, 0.14));
+  --caution: light-dark(#9d5d00, #fce100);
+  --caution-soft: light-dark(rgba(157, 93, 0, 0.1), rgba(252, 225, 0, 0.12));
+  --critical: light-dark(#c42b1c, #ff99a4);
+  --critical-soft: light-dark(rgba(196, 43, 28, 0.08), rgba(255, 153, 164, 0.12));
+  --flyout-bg: light-dark(#f9f9f9, #2c2c2c);
+  --flyout-stroke: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.08));
+  --flyout-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+  --divider: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.08));
+  --focus-stroke: light-dark(rgba(0, 0, 0, 0.894), #ffffff);
+  --action-bar-bg: light-dark(rgba(243, 243, 243, 0.8), rgba(32, 32, 32, 0.8));
+  --scrollbar-thumb: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3));
+  --scrollbar-track: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --flyout-shadow: 0 8px 16px rgba(0, 0, 0, 0.26);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --flyout-shadow: 0 8px 16px rgba(0, 0, 0, 0.26);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --flyout-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--app-solid-bg);
+  color: var(--text-primary);
+  font: 14px / 20px "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+html.has-backdrop,
+html.has-backdrop body,
+html.has-backdrop #root {
+  background: transparent;
+}
+
+.selectable {
+  user-select: text;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role="combobox"]:focus-visible,
+[role="switch"]:focus-visible {
+  outline: 2px solid var(--focus-stroke);
+  outline-offset: 1px;
+}
+
+/* Fluent thin rounded scrollbars (standard CSS first, WebKit fallback inside @supports not) */
+.fluent-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .fluent-scroll {
+    scrollbar-width: auto;
+  }
+  .fluent-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .fluent-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  .fluent-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  .fluent-scroll::-webkit-scrollbar-thumb:hover {
+    border: 1px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-stroke);
+  border-radius: 8px;
+}
+
+.card-interactive {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-stroke);
+  border-radius: 8px;
+  transition: background-color 120ms ease;
+}
+
+.card-interactive:hover {
+  background-color: var(--card-bg-hover);
+}
+
+.control {
+  background-color: var(--control-bg);
+  border: 1px solid var(--control-stroke);
+  border-bottom-color: var(--control-stroke-bottom);
+  border-radius: 4px;
+  transition: background-color 120ms ease;
+}
+
+.control:hover:not(:disabled) {
+  background-color: var(--control-bg-hover);
+}
+
+.control:active:not(:disabled) {
+  background-color: var(--control-bg-pressed);
+}

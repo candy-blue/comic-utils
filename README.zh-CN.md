@@ -2,15 +2,15 @@
 
 <div align="center">
 
-<img src="src/assets/icon.png" width="128" height="128" alt="Comic Utils Logo" />
+<img src="assets/icon.png" width="128" height="128" alt="Comic Utils Logo" />
 
 ### 现代化、高性能的漫画与电子书格式转换、归档与图片提取工具
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2011%20%7C%2010-0078D4?style=flat-square&logo=windows)](https://github.com/candy-blue/comic-utils/releases)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python)](https://www.python.org/)
-[![GUI](https://img.shields.io/badge/GUI-PySide6%20Fluent%20Design-00BCF2?style=flat-square)](https://github.com/zhiyiYo/PySide6-Fluent-Widgets)
+[![Rust](https://img.shields.io/badge/Rust-2021-DEA584?style=flat-square&logo=rust)](https://www.rust-lang.org/)
+[![GUI](https://img.shields.io/badge/GUI-Tauri%20v2%20%7C%20Fluent%20Design-24C8DB?style=flat-square&logo=tauri)](https://tauri.app/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v1.5.0-blue?style=flat-square)](https://github.com/candy-blue/comic-utils/releases)
+[![Release](https://img.shields.io/badge/Release-v2.0.0-blue?style=flat-square)](https://github.com/candy-blue/comic-utils/releases)
 
 **[English](README.md)** | **简体中文**
 
@@ -20,34 +20,35 @@
 
 ## 📖 项目简介
 
-**Comic Utils (漫画工具箱)** 是一款专为漫画爱好者、数字藏书整理者及电子书读者打造的高性能桌面工具。基于 **Windows 11 Fluent Design** 现代化设计语言构建，深度融合系统 Mica/亚克力磨砂质感与系统主题色，提供极为流畅、优雅且专业的视觉与操作体验。
+**Comic Utils (漫画工具箱)** 是一款专为漫画爱好者、数字藏书整理者及电子书读者打造的高性能桌面工具。v2.0 基于 **Tauri v2 + Rust** 彻底重构，采用 **Windows 11 Fluent Design** 设计语言，体积更小、启动更快，并深度融合系统 Mica/亚克力磨砂效果与深浅色主题。
 
 ---
 
 ## ✨ 核心特性
 
 - 🎨 **原生 Windows 11 Fluent 视觉体验**
-  - 原生继承 Windows 系统主题色与深浅色模式。
-  - 支持 **浅色 / 深色 / 跟随系统** 实时无缝动态换肤，无需重启软件。
-  - 沉浸式侧边导航栏与优雅的浮动设置控件。
-  - **极简圆角细滚动条**：常态 4px 悬浮透明滑块，悬停平滑加宽至 8px，自适应深浅主题。
-- 📦 **智能文件夹打包 (Folder Packaging)**
-  - 支持将图片文件夹（如分卷/分话目录）一键打包为标准的漫画归档或电子书格式。
-  - **递归扫描子文件夹**：自动识别多卷漫画父目录，将每个包含图片的子目录单独打包。
-- 🔄 **全能格式批量互转 (Format Converter)**
-  - 支持将现有漫画归档、电子书文件批量转换为指定目标格式。
-  - 采用多线程并行工作流，处理大批量图书快速稳定。
-- 📂 **无损图片提取 (Extract Resources)**
-  - 快速解包已有的 `.cbz`、`.zip`、`.epub`、`.pdf`、`.rar` 等归档文件中的全部高清原始图片。
+  - 原生支持 Mica / Acrylic 磨砂质感与 **浅色 / 深色 / 跟随系统** 无缝实时换肤。
+  - **可收起 / 展开侧边导航栏**：参考 Win11 `NavigationView` 交互，展开 `248px` / 收起 `52px` 图标模式并自动记忆状态。
+  - **极简圆角细滚动条**：自适应深浅主题，视觉清爽轻量。
+- 📦 **智能文件夹打包 (Pack Folders)**
+  - 支持将图片文件夹一键打包为 `.cbz`、`.zip`、`.pdf`、`.epub`、`.7z`，自然排序并针对已压缩图片使用 `Stored` 免二次压缩。
+  - **递归扫描子文件夹**：自动识别多卷父目录中的子目录并分别打包。
+  - **实时队列预览**：添加文件夹后异步统计预估归档数、图片总数与总大小。
+- 🔄 **全能格式批量互转 (Convert Format)**
+  - 支持 `.cbz`、`.zip`、`.rar`、`.cbr`、`.pdf`、`.epub`、`.mobi`、`.7z` 批量互转为 `.cbz`、`.zip`、`.pdf`、`.epub`、`.7z`。
+  - 支持嵌套多话压缩包按自然顺序无损转换，并发队列处理大批量文件快速稳定。
+- 📂 **无损图片提取 (Extract Images)**
+  - 支持从 `.cbz`、`.zip`、`.rar`、`.cbr`、`.pdf`、`.epub`、`.mobi`、`.7z` 中提取原始图片。
+  - **3 种提取方式**：**保留子目录结构（默认）**、平铺到同一文件夹、按原顺序连号重命名（`0001...`），并内置路径安全校验。
 - 📋 **可视化多任务中心 (Task Center)**
-  - 实时显示任务进度百分比与处理状态（`等待中`、`处理中`、`已暂停`、`已完成`、`失败`）。
-  - **4 大分类分段标签**：支持在 `全部任务`、`文件打包`、`格式转换`、`提取资源` 间秒级筛选。
-  - **精细化控制**：支持单个任务的暂停、继续与删除，以及全局全部暂停/继续、清除已完成和清空列表。
+  - 基于 Rust `tokio` + `spawn_blocking` 可配置并发数（1–8），支持**中途暂停 / 继续 / 取消**与进度节流更新。
+  - **失败重试**：支持单个失败/已取消任务重试与一键「重试失败」。
+  - **输出文件冲突策略**：支持 **自动重命名（追加 `_1`）** / **跳过已存在项** / **覆盖原文件**。
+  - **桌面完成通知 & 一键定位**：队列全部处理完成后发送系统通知（可开关），支持在资源管理器中直接定位输出文件/文件夹。
 - 🌐 **多语言即时热切换 (i18n)**
-  - 支持 **简体中文** 与 **English**，切换设置时全局文字与导航栏即时响应更新。
-- 🚀 **智能自动更新系统**
-  - 内置 GitHub 智能版本比对与防限流更新检测机制。
-  - 应用内一键下载更新包，配备实时下载进度条与取消下载支持。
+  - 支持 **简体中文** 与 **English** 热切换，同步更新界面文案与原生窗口标题。
+- 🚀 **版本更新检测**
+  - 内置 GitHub Releases 智能检测（含限流重定向回退），发现新版本后一键前往下载页。
 
 ---
 
@@ -78,11 +79,12 @@
 | 核心功能 | 输入格式支持 | 输出格式支持 |
 | :--- | :--- | :--- |
 | **文件夹打包** | 包含图片 (`.jpg`, `.png`, `.webp`, `.gif`, `.bmp`) 的文件夹 | `.cbz`, `.zip`, `.pdf`, `.epub`, `.7z` |
-| **格式互转** | `.cbz`, `.zip`, `.rar`, `.pdf`, `.epub`, `.mobi`, `.7z` | `.cbz`, `.zip`, `.pdf`, `.epub`, `.7z` |
-| **提取图片** | `.cbz`, `.zip`, `.rar`, `.pdf`, `.epub`, `.mobi`, `.7z` | 原始图片文件夹 |
+| **格式互转** | `.cbz`, `.zip`, `.rar`, `.cbr`, `.pdf`, `.epub`, `.mobi`, `.7z` | `.cbz`, `.zip`, `.pdf`, `.epub`, `.7z` |
+| **提取图片** | `.cbz`, `.zip`, `.rar`, `.cbr`, `.pdf`, `.epub`, `.mobi`, `.7z` | 原始图片文件夹（默认保留子目录结构） |
 
 > **说明**：
-> - **RAR 格式**：受限于专利与压缩许可，仅支持读取/解压与转换，不支持生成新 `.rar` 归档。
+> - **RAR / CBR 格式**：解压与转换需系统已安装 **WinRAR（`UnRAR.exe`）** 或 **7-Zip（`7z.exe`）**；受限于专利与压缩许可，不支持生成新 `.rar` 归档。
+> - **PDF 提图**：矢量或 JBIG2/JPX 编码的 PDF 需将 `pdfium.dll` 放在程序同目录；缺失时自动回退至内置纯 Rust 解析器。
 > - **MOBI 格式**：已逐步淘汰，推荐将 `.mobi` 转换为现代通用的 **`.epub`** 或 **`.cbz`**。
 
 ---
@@ -90,33 +92,32 @@
 ## 🚀 快速上手
 
 ### 1. 下载使用（推荐普通用户）
-1. 前往 GitHub 的 [Releases 最新发布页面](https://github.com/candy-blue/comic-utils/releases) 下载 `ComicUtils.exe`。
-2. 双击 `ComicUtils.exe` 即可直接运行，纯绿色软件，无需安装任何额外依赖。
+1. 前往 GitHub 的 [Releases 最新发布页面](https://github.com/candy-blue/comic-utils/releases) 下载 Windows 安装包（`Comic Utils_*_x64-setup.exe`）或独立版 `ComicUtils.exe`。
+2. 双击安装或直接运行即可使用。
 
 ### 2. 开发者本地运行与二次开发
-确保本地已安装 **Python 3.10+** 环境：
+前置依赖：**Node.js 22+**、**pnpm**、**Rust（stable）** 与 **WebView2 Runtime**（Windows 11 已自带）：
 
 ```bash
 # 1. 克隆代码仓库
 git clone https://github.com/candy-blue/comic-utils.git
 cd comic-utils
 
-# 2. 安装项目依赖
-pip install -r requirements.txt
+# 2. 安装前端依赖
+pnpm install
 
-# 3. 启动开发版 GUI
-python main.py
+# 3. 启动开发版桌面应用
+pnpm tauri dev
 ```
 
-### 3. 构建独立 EXE 可执行文件
-项目配备了完整的自动化构建脚本 `build.bat`（内置独立虚拟环境与 Windows PE 规范的高清图标资源注入）：
+### 3. 构建 Windows 安装包
+执行 Tauri 生产构建命令：
 
 ```bash
-# 执行打包脚本
-build.bat
+pnpm tauri build
 ```
 
-构建完成后，产物将生成在 **`dist\ComicUtils.exe`**。
+构建完成后，NSIS 安装包将生成在 **`src-tauri/target/release/bundle/nsis/`**，单文件可执行程序位于 **`src-tauri/target/release/ComicUtils.exe`**。
 
 ---
 

@@ -54,3 +54,11 @@ coverage.xml
 .build-venv/
 .pyinstaller-build/
 /config/
+
+# Tauri v2 / Node / Rust
+node_modules/
+dist-web/
+src-tauri/target/
+src-tauri/gen/
+*.log
+.DS_Store
